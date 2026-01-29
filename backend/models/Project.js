@@ -1,24 +1,12 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../config/db");
+const mongoose = require("mongoose");
 
-const Project = sequelize.define("Project", {
-  id: {
-    type: DataTypes.INTEGER,
-    autoIncrement: true,
-    primaryKey: true,
+const projectSchema = new mongoose.Schema(
+  {
+    image: { type: String, required: true },
+    name: { type: String, required: true },
+    description: { type: String, required: true },
   },
-  image: {
-    type: DataTypes.STRING,
-    allowNull: false,
-  },
-  name: {
-    type: DataTypes.STRING,
-    allowNull: false,
-  },
-  description: {
-    type: DataTypes.TEXT,
-    allowNull: false,
-  },
-});
+  { timestamps: true }
+);
 
-module.exports = Project;
+module.exports = mongoose.model("Project", projectSchema);

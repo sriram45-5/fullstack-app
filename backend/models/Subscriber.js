@@ -1,17 +1,10 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../config/db");
+const mongoose = require("mongoose");
 
-const Subscriber = sequelize.define("Subscriber", {
-  id: {
-    type: DataTypes.INTEGER,
-    autoIncrement: true,
-    primaryKey: true,
+const subscriberSchema = new mongoose.Schema(
+  {
+    email: { type: String, required: true, unique: true },
   },
-  email: {
-    type: DataTypes.STRING,
-    allowNull: false,
-    unique: true,
-  },
-});
+  { timestamps: true }
+);
 
-module.exports = Subscriber;
+module.exports = mongoose.model("Subscriber", subscriberSchema);

@@ -1,6 +1,5 @@
-const Project = require("../models/Project"); // ❗ THIS WAS ALSO MISSING
+const Project = require("../models/Project");
 
-// ADD PROJECT
 exports.addProject = async (req, res) => {
   try {
     console.log("FILE:", req.file);
@@ -24,7 +23,7 @@ exports.addProject = async (req, res) => {
 // GET ALL PROJECTS
 exports.getProjects = async (req, res) => {
   try {
-    const projects = await Project.findAll();
+    const projects = await Project.find();
     res.json(projects);
   } catch (error) {
     res.status(500).json({ error: error.message });

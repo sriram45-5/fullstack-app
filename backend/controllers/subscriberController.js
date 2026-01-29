@@ -4,7 +4,7 @@ exports.subscribe = async (req, res) => {
   try {
     const { email } = req.body;
 
-    const existing = await Subscriber.findOne({ where: { email } });
+    const existing = await Subscriber.findOne({ email }); // ✅ FIXED
     if (existing) {
       return res.status(400).json({ message: "Email already subscribed" });
     }
@@ -18,7 +18,7 @@ exports.subscribe = async (req, res) => {
 
 exports.getSubscribers = async (req, res) => {
   try {
-    const subscribers = await Subscriber.findAll();
+    const subscribers = await Subscriber.find(); // ✅ FIXED
     res.json(subscribers);
   } catch (error) {
     res.status(500).json({ error: error.message });

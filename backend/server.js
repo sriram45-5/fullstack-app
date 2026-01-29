@@ -1,37 +1,24 @@
-const dotenv = require("dotenv");
-dotenv.config();   // MUST be first
-
 const express = require("express");
 const cors = require("cors");
-const sequelize = require("./config/db");
+const dotenv = require("dotenv");
 
-// import models
-require("./models/Project");
-require("./models/Client");
-require("./models/Contact");
-require("./models/Subscriber");
+dotenv.config();
 
-const projectRoutes = require("./routes/projectRoutes");
-const clientRoutes = require("./routes/clientRoutes");
-const contactRoutes = require("./routes/contactRoutes");
-const subscriberRoutes = require("./routes/subscriberRoutes");
+const connectDB = require("./config/db");
 
 const app = express();
-
 app.use(cors());
 app.use(express.json());
 app.use("/uploads", express.static("uploads"));
 
-app.use("/api/projects", projectRoutes);
-app.use("/api/clients", clientRoutes);
-app.use("/api/contacts", contactRoutes);
-app.use("/api/subscribers", subscriberRoutes);
+// connect MongoDB
+connectDB();
 
-sequelize
-  .sync({ alter: true })
-  .then(() => console.log("MySQL connected"))
-  .catch((err) => console.log(err));
+// routes
+app.use("/api/projects", require("./routes/projectRoutes"));
+app.use("/api/clients", require("./routes/clientRoutes"));
+app.use("/api/contacts", require("./routes/contactRoutes"));
+app.use("/api/subscribers", require("./routes/subscriberRoutes"));
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server running on port ${process.env.PORT}`);
-});
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
